@@ -1,8 +1,8 @@
 {
-  "label": "Synthetic example data",
+  "label": "DexI^2CL Dataset",
   "groups": [
-    {"name": "Example A", "robotHours": 12, "humanHours": 8},
-    {"name": "Example B", "robotHours": 5.5, "humanHours": 9},
-    {"name": "Example C", "robotHours": 7, "humanHours": 3.5}
+    {"name": "Kitchen Cooking", "robotHours": 12.421, "humanHours": 1.824},
+    {"name": "Gift Box Packing", "robotHours": 4.446, "humanHours": 0.767},
+    {"name": "Block Car Assembly", "robotHours": 6.174, "humanHours": 0.660}
   ]
 }
