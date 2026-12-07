@@ -5,19 +5,19 @@
       "name": "Kitchen Cooking",
       "robotHours": 12.421,
       "humanHours": 1.824,
-      "path": "/yunfei/example/path"
+      "path": "/share_data_prj/chenyiqiao/train_zarrs_platform/2400-1103-kitchen-route-gen-v1/"
     },
     {
       "name": "Gift Box Packing",
       "robotHours": 4.446,
       "humanHours": 0.767,
-      "path": "/yunfei/example/path"
+      "path": "/share_data_prj/chenyiqiao/train_zarrs_platform/1300-1023-gift-packaging-order_gen_pair_v1"
     },
     {
       "name": "Block Car Assembly",
       "robotHours": 6.174,
       "humanHours": 0.66,
-      "path": "/yunfei/example/path"
+      "path": "/share_data_prj/chenyiqiao/train_zarrs_platform/block_car_assembly_pair_v2/"
     }
   ]
 }
