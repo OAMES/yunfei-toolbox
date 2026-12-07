@@ -1,12 +1,8 @@
 # Updating Data Illustrator
 
-Edit data.json on GitHub and commit it through the repository's normal workflow.
-GitHub Pages will update the dashboard after deployment. Only publish data
-you intend to make public.
+Edit data.json on GitHub and reload the page after GitHub Pages deploys.
 
-- label names the data shown above the dashboard. Replace "Synthetic example data"
-  when replacing the examples with approved public figures.
-- groups holds one object per row. Use a short display name in name.
-- robotHours and humanHours are nonnegative numbers in hours. Decimals are
-  supported. Use 0 for a measured zero. Remove a row if its figures are unknown.
-- Use an empty groups array to show an empty dashboard.
+- label describes the figures displayed on the page.
+- groups contains one record per dataset group, with its display name in name.
+- robotHours and humanHours are nonnegative numbers. Each ring scales independently against the total hours for its own series.
+- path is the exact directory path copied from either ring. Use /yunfei/example/path for examples and keep private directory paths out of the public repository.

@@ -1,8 +1,23 @@
 {
   "label": "DexI^2CL Dataset",
   "groups": [
-    {"name": "Kitchen Cooking", "robotHours": 12.421, "humanHours": 1.824},
-    {"name": "Gift Box Packing", "robotHours": 4.446, "humanHours": 0.767},
-    {"name": "Block Car Assembly", "robotHours": 6.174, "humanHours": 0.660}
+    {
+      "name": "Kitchen Cooking",
+      "robotHours": 12.421,
+      "humanHours": 1.824,
+      "path": "/yunfei/example/path"
+    },
+    {
+      "name": "Gift Box Packing",
+      "robotHours": 4.446,
+      "humanHours": 0.767,
+      "path": "/yunfei/example/path"
+    },
+    {
+      "name": "Block Car Assembly",
+      "robotHours": 6.174,
+      "humanHours": 0.66,
+      "path": "/yunfei/example/path"
+    }
   ]
 }

@@ -5,87 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data Illustrator · Yunfei Toolbox</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="dashboard.css">
-  <script src="dashboard.js" defer></script>
   <link rel="stylesheet" href="map.css">
   <script src="map.js" defer></script>
 </head>
 <body class="illustrator"><main>
-<header class="page-header">
-  <a href="../">← Yunfei Toolbox</a>
-  <nav aria-label="On this page"><a href="#map-heading">Dataset map</a><a href="#hours-heading">Demonstration hours</a></nav>
-</header>
-<div class="masthead">
-  <h1>Data Illustrator</h1>
-  <p>Compare episode counts across datasets and find the directory for each one.</p>
-</div>
-<section class="dataset-section" aria-labelledby="map-heading">
-  <h2 id="map-heading">Dataset map</h2>
-  <label for="map-view">Data source</label>
-  <select id="map-view"><option value="public">Public data</option><option value="local">My datasets</option></select>
-  <p id="map-label" class="map-source" role="status"></p>
-  <p id="map-description">Select a slice or dataset name to copy its directory path.</p>
-  <div class="map-layout">
-  <div>
-    <p class="episode-total"><strong id="episode-total">0</strong><span id="total-unit">Total demonstration hours</span></p>
-    <ul class="dataset-list" id="dataset-list" aria-label="Datasets"></ul>
-  </div>
-  <svg id="dataset-chart" viewBox="0 0 420 360" role="group" aria-label="Demonstration hour share by group"></svg>
-  </div>
-  <div id="dataset-detail" class="map-panel" hidden>
-    <h3 id="dataset-label"></h3>
-    <p id="dataset-meta"></p>
-    <label for="dataset-path">Directory path</label>
-    <input id="dataset-path" readonly>
-    <nav aria-label="Selected dataset actions"><button type="button" id="copy-path">Copy path</button><button type="button" id="edit-dataset">Edit dataset</button></nav>
-    <p id="copy-status" role="status"></p>
-  </div>
-</section>
-<details class="dataset-tools">
-  <summary>Manage datasets</summary>
-  <div class="tools-content">
-  <p>Changes stay in this browser and do not sync. Export a local backup to carry them to another browser.</p>
-  <form id="base-form">
-    <label for="base-path">Base directory</label>
-    <input id="base-path" placeholder="/path/to/datasets" maxlength="1000" required>
-    <button>Save base directory</button>
-  </form>
-  <nav>
-    <button type="button" id="add-dataset">Add dataset</button>
-    <button type="button" id="export-map">Export JSON</button>
-    <label for="import-map">Replace from JSON</label>
-    <input type="file" id="import-map" accept=".json,application/json">
-  </nav>
-  <p id="map-status" role="status"></p>
-  </div>
-</details>
-<dialog id="dataset-editor" aria-labelledby="editor-heading">
-  <form id="dataset-form">
-    <h2 id="editor-heading">Dataset details</h2>
-    <label for="record-label">Label</label><input id="record-label" maxlength="100" required>
-    <label for="record-id">Dataset ID</label><input id="record-id" maxlength="100" required aria-describedby="id-hint">
-    <small id="id-hint">Use a single folder name, with no slashes.</small>
-    <label for="record-group">Group</label><input id="record-group" maxlength="60" required>
-    <label for="record-count">Episodes</label><input id="record-count" type="number" min="0" max="9007199254740991" step="1" required>
-    <p id="editor-status" role="alert"></p>
-    <nav><button>Save dataset</button><button type="button" id="delete-dataset">Delete dataset</button><button type="button" id="cancel-edit">Cancel</button></nav>
-  </form>
-</dialog>
-<section aria-labelledby="hours-heading">
-<h2 id="hours-heading">Demonstration hours</h2>
-<p id="status" role="status">Loading demonstration hours…</p>
-<div id="dashboard" hidden>
-  <dl class="totals">
-    <div><dt>Robot total</dt><dd id="robot-total"></dd></div>
-    <div><dt>Human total</dt><dd id="human-total"></dd></div>
-  </dl>
-  <section aria-labelledby="comparison">
-    <h2 id="comparison">Hours by group</h2>
-    <p>All bars use the same scale. Exact values appear beside each bar.</p>
-    <div id="groups"></div>
+  <header><a href="../">← Yunfei Toolbox</a></header>
+  <section class="chart-card" aria-labelledby="title">
+    <div class="chart-description">
+      <h1 id="title">Data Illustrator</h1>
+      <p id="data-label" role="status">Loading demonstration hours…</p>
+      <p>Each ring shows its own share of hours. Select a slice or group to copy its directory path.</p>
+      <dl class="ring-totals">
+        <div><dt>Outer · Robot</dt><dd id="robot-total">—</dd></div>
+        <div><dt>Inner · Human</dt><dd id="human-total">—</dd></div>
+      </dl>
+      <ul id="groups" aria-label="Dataset groups"></ul>
+      <p id="copy-status" role="status"></p>
+      <input id="manual-path" aria-label="Directory path for manual copying" readonly hidden>
+    </div>
+    <svg id="chart" viewBox="0 0 340 340" role="group" aria-label="Demonstration hours. Robot on the outer ring, human on the inner ring.">
+      <g id="rings"></g>
+      <text x="170" y="170" dy=".35em" text-anchor="middle" class="chart-unit">Hours</text>
+    </svg>
   </section>
-</div>
-<p><a href="https://github.com/OAMES/yunfei-toolbox/edit/main/data-illustrator/data.json">Edit the public demonstration hours on GitHub</a></p>
-</section>
 </main></body>
 </html>
