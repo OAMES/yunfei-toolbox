@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Illustrator · Yunfei Toolbox</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body><main>
+<a href="../">← Yunfei Toolbox</a>
+<h1>Data Illustrator</h1>
+<p id="status" role="status">Loading demonstration hours…</p>
+<div id="dashboard" hidden>
+  <dl class="totals">
+    <div><dt>Robot total</dt><dd id="robot-total"></dd></div>
+    <div><dt>Human total</dt><dd id="human-total"></dd></div>
+  </dl>
+  <section aria-labelledby="comparison">
+    <h2 id="comparison">Hours by group</h2>
+    <p>All bars use the same scale. Exact values appear beside each bar.</p>
+    <div id="groups"></div>
+  </section>
+</div>
+<p><a href="https://github.com/OAMES/yunfei-toolbox/edit/main/data-illustrator/data.json">Edit the public data on GitHub</a></p>
+</main></body>
+</html>

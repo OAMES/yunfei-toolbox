@@ -1,0 +1,8 @@
+{
+  "label": "Synthetic example data",
+  "groups": [
+    {"name": "Example A", "robotHours": 12, "humanHours": 8},
+    {"name": "Example B", "robotHours": 5.5, "humanHours": 9},
+    {"name": "Example C", "robotHours": 7, "humanHours": 3.5}
+  ]
+}
