@@ -21,14 +21,16 @@
 </div>
 <section class="dataset-section" aria-labelledby="map-heading">
   <h2 id="map-heading">Dataset map</h2>
-  <p id="map-label" class="map-source"></p>
-  <p>Each slice shows a share of total episodes. Select a slice or dataset name to copy its directory path.</p>
+  <label for="map-view">Data source</label>
+  <select id="map-view"><option value="public">Public data</option><option value="local">My datasets</option></select>
+  <p id="map-label" class="map-source" role="status"></p>
+  <p id="map-description">Select a slice or dataset name to copy its directory path.</p>
   <div class="map-layout">
   <div>
-    <p class="episode-total"><strong id="episode-total">0</strong><span>Total episodes</span></p>
+    <p class="episode-total"><strong id="episode-total">0</strong><span id="total-unit">Total demonstration hours</span></p>
     <ul class="dataset-list" id="dataset-list" aria-label="Datasets"></ul>
   </div>
-  <svg id="dataset-chart" viewBox="0 0 420 360" role="group" aria-label="Episode share by dataset"></svg>
+  <svg id="dataset-chart" viewBox="0 0 420 360" role="group" aria-label="Demonstration hour share by group"></svg>
   </div>
   <div id="dataset-detail" class="map-panel" hidden>
     <h3 id="dataset-label"></h3>

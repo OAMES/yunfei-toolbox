@@ -19,14 +19,8 @@ function series(label, value, maximum) {
   return row;
 }
 
-function render(data) {
+function renderHours(data) {
   const status = document.getElementById("status");
-  if (typeof data?.label !== "string" || !data.label.trim() ||
-      !Array.isArray(data.groups) || !data.groups.every(group =>
-        typeof group?.name === "string" && group.name.trim() &&
-        [group.robotHours, group.humanHours].every(value => Number.isFinite(value) && value >= 0))) {
-    throw new Error("Invalid data");
-  }
   if (!data.groups.length) {
     status.textContent = data.label + " · No groups to display.";
     return;
@@ -53,13 +47,25 @@ function render(data) {
   status.textContent = data.label;
 }
 
-fetch("data.json", { cache: "no-cache" })
+const publicHours = fetch("data.json", { cache: "no-cache" })
   .then(response => {
     if (!response.ok) throw new Error("Data unavailable");
     return response.json();
   })
-  .then(render)
+  .then(data => {
+  if (typeof data?.label !== "string" || !data.label.trim() ||
+      !Array.isArray(data.groups) || !data.groups.every(group =>
+        typeof group?.name === "string" && group.name.trim() &&
+        [group.robotHours, group.humanHours].every(value => Number.isFinite(value) && value >= 0))) {
+    throw new Error("Invalid data");
+  }
+    const total = data.groups.reduce((sum, group) => sum + group.robotHours + group.humanHours, 0);
+    if (!Number.isFinite(total)) throw new Error("Totals out of range");
+    renderHours(data);
+    return data;
+  })
   .catch(() => {
     document.getElementById("status").textContent =
       "Could not load the dashboard. Check data.json and reload.";
+    return null;
   });

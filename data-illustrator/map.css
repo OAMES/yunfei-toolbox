@@ -102,3 +102,13 @@
 @media (max-width: 50rem) {
   .map-layout {grid-template-columns: minmax(0, 1fr)}
 }
+
+#map-view {
+  margin: .4rem .6rem;
+  padding: .45rem .65rem;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--paper);
+}

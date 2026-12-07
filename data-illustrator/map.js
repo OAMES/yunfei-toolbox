@@ -3,17 +3,8 @@
 const byId = id => document.getElementById(id);
 const storageKey = "yunfei-toolbox-dataset-map-v1";
 const colors = ["#267054", "#395e92", "#a45520", "#76518f", "#a13c5c", "#377272"];
-const demo = {
-  base: "",
-  configured: false,
-  datasets: [
-    { id: "demo-sort", label: "Example Sort", group: "Handling", episodes: 240 },
-    { id: "demo-stack", label: "Example Stack", group: "Handling", episodes: 115 },
-    { id: "demo-route", label: "Example Route", group: "Navigation", episodes: 360 },
-    { id: "demo-dock", label: "Example Dock", group: "Navigation", episodes: 72 },
-    { id: "demo-trace", label: "Example Trace", group: "Inspection", episodes: 180 }
-  ]
-};
+const emptyLocalMap = { base: "", configured: false, datasets: [] };
+const viewKey = storageKey + "-view";
 
 function validId(id) {
   return typeof id === "string" && id.length <= 100 &&
@@ -40,8 +31,9 @@ function cleanMap(input) {
   return { base: input.base && (input.base.replace(/\/+$/, "") || "/"), configured, datasets };
 }
 
-let state = demo;
-let local = false;
+let state = emptyLocalMap;
+let view = "public";
+let publicData;
 let selected;
 let editing;
 
@@ -53,13 +45,15 @@ try {
   const raw = localStorage.getItem(storageKey);
   if (raw) {
     state = cleanMap(JSON.parse(raw));
-    local = true;
+    view = "local";
   }
+  const savedView = localStorage.getItem(viewKey);
+  if (savedView === "public" || savedView === "local") view = savedView;
 } catch {
-  status("Saved data could not be loaded. Showing the synthetic example.");
+  status("Saved datasets could not be loaded.");
 }
 
-function save(next, selection) {
+function save(next, selection, nextView = "local") {
   const cleaned = cleanMap(next);
   try {
     localStorage.setItem(storageKey, JSON.stringify(cleaned));
@@ -68,9 +62,7 @@ function save(next, selection) {
     status("Browser storage is unavailable. Export JSON before closing this page.");
   }
   state = cleaned;
-  local = true;
-  selected = selection;
-  render();
+  setView(nextView, selection);
 }
 
 function node(tag, text, className) {
@@ -80,8 +72,32 @@ function node(tag, text, className) {
   return result;
 }
 
+function datasets() {
+  if (view === "local") return state.datasets;
+  return publicData?.groups.map((group, index) => {
+    const slug = group.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+    return { id: (slug || "group") + "-" + (index + 1), label: group.name,
+      amount: group.robotHours + group.humanHours };
+  }) ?? [];
+}
+
+function setView(next, selection) {
+  view = next;
+  try {
+    localStorage.setItem(viewKey, next);
+  } catch {
+    // The selector remains usable for this visit.
+  }
+  selected = selection ?? datasets()[0]?.id;
+  render();
+}
+
 function current() {
-  return state.datasets.find(record => record.id === selected);
+  return datasets().find(record => record.id === selected);
+}
+
+function amount(record) {
+  return view === "local" ? record.episodes : record.amount;
 }
 
 function selectDataset(id) {
@@ -95,7 +111,9 @@ function selectDataset(id) {
   if (!record) return;
   byId("dataset-label").textContent = record.label;
   byId("dataset-meta").textContent =
-    record.id + " · " + record.group + " · " + record.episodes.toLocaleString() + " episodes";
+    view === "local" ? record.id + " · " + record.group + " · " + record.episodes.toLocaleString() + " episodes" :
+      hours(record.amount) + " of robot and human demonstrations";
+  byId("edit-dataset").hidden = view !== "local";
   byId("dataset-path").value = state.configured ?
     state.base.replace(/\/+$/, "") + "/" + record.id + "/" : "/yunfei/example/path";
 }
@@ -121,25 +139,36 @@ function svg(tag, attributes) {
 }
 
 function render() {
-  byId("map-label").textContent =
-    (local ? "Browser-local datasets" : "Synthetic example datasets") +
-    (state.datasets.length ? "" : " · Add a dataset to get started.");
+  const records = datasets();
+  const isPublic = view === "public";
+  byId("map-view").value = view;
+  byId("map-label").textContent = isPublic ?
+    (publicData === undefined ? "Loading public data…" :
+      publicData === null ? "Could not load public data. Check data.json and reload." :
+        publicData.label + (records.length ? "" : " · No groups to display.")) :
+    "Browser-local datasets" + (records.length ? "" : " · Add or import datasets to get started.");
+  byId("map-description").textContent = (isPublic ?
+    "Each slice combines robot and human demonstration hours for one group. " :
+    "Each slice shows a dataset’s share of total episodes. ") +
+    "Select a slice or list entry to copy its directory path.";
+  byId("total-unit").textContent = isPublic ? "Total demonstration hours" : "Total episodes";
   byId("base-path").value = state.base;
   const list = byId("dataset-list");
   const chart = byId("dataset-chart");
   list.replaceChildren();
   chart.replaceChildren();
-  const total = state.datasets.reduce((sum, record) => sum + record.episodes, 0);
-  byId("episode-total").textContent = total.toLocaleString();
+  chart.setAttribute("aria-label", isPublic ? "Demonstration hour share by group" : "Episode share by dataset");
+  const total = records.reduce((sum, record) => sum + amount(record), 0);
+  byId("episode-total").textContent = isPublic ? hours(total) : total.toLocaleString();
   chart.append(svg("circle", { cx: 210, cy: 180, r: 108, class: "chart-track" }));
   const center = svg("text", { x: 210, y: 185, class: "chart-caption", "text-anchor": "middle" });
-  center.textContent = total ? "Episode share" : "No episodes";
+  center.textContent = isPublic ? (total ? "Hour share" : "No hours") : (total ? "Episode share" : "No episodes");
   chart.append(center);
   const percent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
   let start = 0;
-  state.datasets.forEach((record, index) => {
+  records.forEach((record, index) => {
     const color = colors[index % colors.length];
-    const share = total ? record.episodes / total : 0;
+    const share = total ? amount(record) / total : 0;
     const item = node("li", "");
     const button = node("button", "");
     button.type = "button";
@@ -149,7 +178,7 @@ function render() {
     swatch.style.setProperty("--group-color", color);
     swatch.setAttribute("aria-hidden", "true");
     button.append(swatch, node("strong", record.label),
-      node("small", record.episodes.toLocaleString() + " · " + percent.format(share)));
+      node("small", (isPublic ? hours(record.amount) : record.episodes.toLocaleString()) + " · " + percent.format(share)));
     button.addEventListener("click", () => copyDataset(record.id));
     item.append(button);
     list.append(item);
@@ -203,7 +232,7 @@ function render() {
 byId("base-form").addEventListener("submit", event => {
   event.preventDefault();
   try {
-    save({ ...state, base: byId("base-path").value.trim(), configured: true }, selected);
+    save({ ...state, base: byId("base-path").value.trim(), configured: true }, selected, view);
   } catch (error) {
     status(error.message);
   }
@@ -275,5 +304,13 @@ byId("export-map").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-selected = state.datasets[0]?.id;
+byId("map-view").addEventListener("change", event => setView(event.target.value));
+selected = datasets()[0]?.id;
 render();
+publicHours.then(data => {
+  publicData = data;
+  if (view === "public") {
+    selected = datasets()[0]?.id;
+    render();
+  }
+});
