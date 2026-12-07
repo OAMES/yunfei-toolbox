@@ -10,25 +10,35 @@
   <link rel="stylesheet" href="map.css">
   <script src="map.js" defer></script>
 </head>
-<body><main>
-<a href="../">← Yunfei Toolbox</a>
-<h1>Data Illustrator</h1>
-<section aria-labelledby="map-heading">
+<body class="illustrator"><main>
+<header class="page-header">
+  <a href="../">← Yunfei Toolbox</a>
+  <nav aria-label="On this page"><a href="#map-heading">Dataset map</a><a href="#hours-heading">Demonstration hours</a></nav>
+</header>
+<div class="masthead">
+  <h1>Data Illustrator</h1>
+  <p>Compare episode counts across datasets and find the directory for each one.</p>
+</div>
+<section class="dataset-section" aria-labelledby="map-heading">
   <h2 id="map-heading">Dataset map</h2>
-  <p id="map-label"></p>
+  <p id="map-label" class="map-source"></p>
   <p>Circle area represents episode count. Color and labels identify groups. Select a dataset to see its directory.</p>
   <ul class="map-legend" id="map-legend" aria-label="Groups"></ul>
+  <div class="map-layout">
   <ul class="bubble-map" id="bubble-map" aria-label="Datasets"></ul>
   <div id="dataset-detail" class="map-panel" hidden>
     <h3 id="dataset-label"></h3>
     <p id="dataset-meta"></p>
     <label for="dataset-path">Directory path</label>
     <input id="dataset-path" readonly>
-    <nav><button type="button" id="copy-path">Copy path</button><button type="button" id="edit-dataset">Edit dataset</button></nav>
+    <nav aria-label="Selected dataset actions"><button type="button" id="copy-path">Copy path</button><button type="button" id="edit-dataset">Edit dataset</button></nav>
+    <p id="copy-status" role="status"></p>
+  </div>
   </div>
 </section>
-<section aria-labelledby="edit-heading">
-  <h2 id="edit-heading">Manage datasets</h2>
+<details class="dataset-tools">
+  <summary>Manage datasets</summary>
+  <div class="tools-content">
   <p>Changes stay in this browser and do not sync. Export a local backup to carry them to another browser.</p>
   <form id="base-form">
     <label for="base-path">Base directory</label>
@@ -42,7 +52,8 @@
     <input type="file" id="import-map" accept=".json,application/json">
   </nav>
   <p id="map-status" role="status"></p>
-</section>
+  </div>
+</details>
 <dialog id="dataset-editor" aria-labelledby="editor-heading">
   <form id="dataset-form">
     <h2 id="editor-heading">Dataset details</h2>

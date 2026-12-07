@@ -13,3 +13,89 @@
 #dataset-editor {width:min(30rem,calc(100% - 2rem));box-sizing:border-box;border:1px solid #82998a;border-radius:.6rem;padding:1rem;color:#172b26}
 #dataset-editor::backdrop {background:#152b22aa}
 #import-map {max-width:100%}
+
+.illustrator {
+  --ink: #172f2a;
+  --muted: #435a50;
+  --line: #c8d2c8;
+  --paper: #fcfbf6;
+  max-width: 76rem;
+  padding: 0 clamp(1rem, 4vw, 3.5rem) 4rem;
+  color: var(--ink);
+}
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.25rem;
+  padding: .8rem 0;
+}
+.page-header > a {font-weight: 650}
+.page-header nav {margin: .4rem 0}
+.masthead {
+  padding: clamp(2rem, 6vw, 4.5rem) 1rem;
+  border: 1px solid #dedacb;
+  border-radius: 1.2rem;
+  background: linear-gradient(135deg, #eeeee3, #f1e6d3);
+  text-align: center;
+}
+.illustrator h1,.illustrator h2,.illustrator h3 {font-family: system-ui, sans-serif}
+.masthead h1 {margin: 0; font-size: clamp(2.25rem, 7.5vw, 5rem); font-weight: 680; letter-spacing: -.055em}
+.masthead p {margin: .9rem auto 0; color: var(--muted)}
+.dataset-section {border: 0; padding: clamp(1.5rem, 5vw, 3rem) 0 1.25rem}
+.illustrator h2 {font-size: clamp(1.55rem, 3.8vw, 2.25rem); font-weight: 660; letter-spacing: -.04em}
+.map-source {
+  display: inline-block;
+  margin: .6rem 0 0;
+  padding: .15rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.map-source + p {margin: .7rem 0; color: var(--muted)}
+.map-legend {margin: .7rem 0 1rem; font-size: .9rem}
+.map-layout {display: grid; gap: 1rem; align-items: start}
+.map-layout:has(.map-panel:not([hidden])) {grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)}
+.bubble-map {
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+  padding: clamp(.55rem, 2vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+}
+.bubble-map:empty {display: none}
+.bubble-map button {
+  grid-template-rows: 5.4rem auto auto;
+  align-items: center;
+  min-height: 9.4rem;
+  padding: .55rem;
+  background: transparent;
+  border-color: transparent;
+  border-radius: .7rem;
+  line-height: 1.25;
+}
+.bubble-map button small {color: var(--muted)}
+.bubble-map button:hover {background: #edf1e8; border-color: var(--line)}
+.bubble-map button[aria-pressed="true"] {border: 1px solid #38715c; box-shadow: inset 0 0 0 1px #38715c}
+.map-panel {margin: 0; border: 1px solid #acc4b3; border-radius: 1rem; padding: 1.1rem}
+.map-panel h3 {margin: .1rem 0 .35rem; font-size: 1.35rem; line-height: 1.2}
+#dataset-meta {margin: 0 0 1rem; color: var(--muted)}
+#dataset-path {font-family: ui-monospace, monospace; font-size: .875rem}
+#edit-dataset,#export-map,#cancel-edit {background: transparent; color: #185744; box-shadow: inset 0 0 0 1px #789a87}
+#copy-status:empty,#map-status:empty {display: none}
+#copy-status {font-size: .88rem; margin-bottom: 0}
+.dataset-tools {margin: .25rem 0 2rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper)}
+.dataset-tools summary {cursor: pointer; padding: .8rem 1rem; font-weight: 650}
+.tools-content {padding: 0 1rem 1rem}
+.tools-content p:first-child {margin: .15rem 0 1rem}
+#base-form {max-width: 36rem}
+@media (max-width: 50rem) {
+  .map-layout:has(.map-panel:not([hidden])) {grid-template-columns: minmax(0, 1fr)}
+}
+@media (max-width: 29rem) {
+  .bubble-map {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .page-header {font-size: .9rem}
+}

@@ -84,6 +84,7 @@ function current() {
 function selectDataset(id) {
   selected = id;
   const record = current();
+  byId("copy-status").textContent = "";
   byId("dataset-detail").hidden = !record;
   for (const button of byId("bubble-map").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.id === selected));
@@ -146,10 +147,10 @@ byId("copy-path").addEventListener("click", async () => {
   const field = byId("dataset-path");
   try {
     await navigator.clipboard.writeText(field.value);
-    status("Directory path copied.");
+    byId("copy-status").textContent = "Directory path copied.";
   } catch {
     field.select();
-    status("Directory path selected. Copy it with your keyboard.");
+    byId("copy-status").textContent = "Directory path selected. Copy it with your keyboard.";
   }
 });
 
@@ -217,4 +218,5 @@ byId("export-map").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
+selected = state.datasets[0]?.id;
 render();
