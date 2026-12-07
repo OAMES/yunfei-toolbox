@@ -1,1 +1,7 @@
 *{box-sizing:border-box}html{background:#f7f6ef;color:#172b26}body{max-width:58rem;margin:auto;padding:clamp(1rem,5vw,4rem);font:1rem/1.6 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(2.5rem,8vw,5rem);margin:2rem 0}h2{font-size:2rem;margin:.4rem 0}article,section{border-top:1px solid #899e91;padding:1.5rem 0}a{color:#165846;text-underline-offset:.2em}p{max-width:65ch}nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1rem 0}button{background:#184e40;color:white;padding:.65rem 1rem;border:none;border-radius:.3rem;font:inherit;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d3dacf;border-radius:.4rem;padding:clamp(1rem,3vw,2rem);font: .925rem/1.7 monospace}
+.hub-card {display:block;margin-top:3rem;padding:clamp(1.3rem,4vw,2.6rem);background:#e2ece2;border:1px solid #82998a;border-radius:.65rem;text-decoration:none}
+.hub-card h2 {display:flex;justify-content:space-between;align-items:center}
+.hub-card p {margin-bottom:0;color:#253f35}
+.hub-card:hover h2 {text-decoration:underline}
+.prompt {font-size:1rem;line-height:1.6;border-left:4px solid #47705b}
+:focus-visible {outline:3px solid #875500;outline-offset:4px}

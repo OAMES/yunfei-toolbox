@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yunfei Pics Creation"
+  short_description: "Build editable PowerPoint research figures"
+  default_prompt: "Use $yunfei-pics-creation to turn these photos into an editable paper figure. Propose each panel before building the PowerPoint."
