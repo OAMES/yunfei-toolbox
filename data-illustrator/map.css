@@ -1,0 +1,15 @@
+.map-legend, .bubble-map {list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.75rem}
+.map-legend li {display:flex;align-items:center;gap:.4rem;overflow-wrap:anywhere}
+.swatch {width:.9rem;height:.9rem;border-radius:50%;flex:none;background:var(--group-color)}
+.bubble-map {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.6rem}
+.bubble-map button {width:100%;height:100%;min-height:9.25rem;background:#fff;color:#172b26;border:1px solid #afbbb0;display:grid;align-content:center;justify-items:center;gap:.4rem;overflow-wrap:anywhere}
+.bubble-map button[aria-pressed="true"] {background:#e2ece2;border:2px solid #1d6854}
+.bubble {width:var(--diameter);height:var(--diameter);border-radius:50%;background:var(--group-color)}
+.bubble.zero {background:transparent;border:2px dashed var(--group-color)}
+.map-panel {background:#e2ece2;border-radius:.6rem;padding:1rem;margin-top:1rem;overflow-wrap:anywhere}
+#base-form, #dataset-form {display:grid;gap:.5rem}
+#base-form button {justify-self:start}
+#base-path, #dataset-path, #dataset-form input {box-sizing:border-box;width:100%;padding:.55rem;font:inherit;border:1px solid #82998a;border-radius:.3rem}
+#dataset-editor {width:min(30rem,calc(100% - 2rem));box-sizing:border-box;border:1px solid #82998a;border-radius:.6rem;padding:1rem;color:#172b26}
+#dataset-editor::backdrop {background:#152b22aa}
+#import-map {max-width:100%}

@@ -7,10 +7,56 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="dashboard.css">
   <script src="dashboard.js" defer></script>
+  <link rel="stylesheet" href="map.css">
+  <script src="map.js" defer></script>
 </head>
 <body><main>
 <a href="../">← Yunfei Toolbox</a>
 <h1>Data Illustrator</h1>
+<section aria-labelledby="map-heading">
+  <h2 id="map-heading">Dataset map</h2>
+  <p id="map-label"></p>
+  <p>Circle area represents episode count. Color and labels identify groups. Select a dataset to see its directory.</p>
+  <ul class="map-legend" id="map-legend" aria-label="Groups"></ul>
+  <ul class="bubble-map" id="bubble-map" aria-label="Datasets"></ul>
+  <div id="dataset-detail" class="map-panel" hidden>
+    <h3 id="dataset-label"></h3>
+    <p id="dataset-meta"></p>
+    <label for="dataset-path">Directory path</label>
+    <input id="dataset-path" readonly>
+    <nav><button type="button" id="copy-path">Copy path</button><button type="button" id="edit-dataset">Edit dataset</button></nav>
+  </div>
+</section>
+<section aria-labelledby="edit-heading">
+  <h2 id="edit-heading">Manage datasets</h2>
+  <p>Changes stay in this browser and do not sync. Export a local backup to carry them to another browser.</p>
+  <form id="base-form">
+    <label for="base-path">Base directory</label>
+    <input id="base-path" placeholder="/path/to/datasets" maxlength="1000" required>
+    <button>Save base directory</button>
+  </form>
+  <nav>
+    <button type="button" id="add-dataset">Add dataset</button>
+    <button type="button" id="export-map">Export JSON</button>
+    <label for="import-map">Replace from JSON</label>
+    <input type="file" id="import-map" accept=".json,application/json">
+  </nav>
+  <p id="map-status" role="status"></p>
+</section>
+<dialog id="dataset-editor" aria-labelledby="editor-heading">
+  <form id="dataset-form">
+    <h2 id="editor-heading">Dataset details</h2>
+    <label for="record-label">Label</label><input id="record-label" maxlength="100" required>
+    <label for="record-id">Dataset ID</label><input id="record-id" maxlength="100" required aria-describedby="id-hint">
+    <small id="id-hint">Use a single folder name, with no slashes.</small>
+    <label for="record-group">Group</label><input id="record-group" maxlength="60" required>
+    <label for="record-count">Episodes</label><input id="record-count" type="number" min="0" max="9007199254740991" step="1" required>
+    <p id="editor-status" role="alert"></p>
+    <nav><button>Save dataset</button><button type="button" id="delete-dataset">Delete dataset</button><button type="button" id="cancel-edit">Cancel</button></nav>
+  </form>
+</dialog>
+<section aria-labelledby="hours-heading">
+<h2 id="hours-heading">Demonstration hours</h2>
 <p id="status" role="status">Loading demonstration hours…</p>
 <div id="dashboard" hidden>
   <dl class="totals">
@@ -23,6 +69,7 @@
     <div id="groups"></div>
   </section>
 </div>
-<p><a href="https://github.com/OAMES/yunfei-toolbox/edit/main/data-illustrator/data.json">Edit the public data on GitHub</a></p>
+<p><a href="https://github.com/OAMES/yunfei-toolbox/edit/main/data-illustrator/data.json">Edit the public demonstration hours on GitHub</a></p>
+</section>
 </main></body>
 </html>
