@@ -1,11 +1,4 @@
-.map-legend, .bubble-map {list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.75rem}
-.map-legend li {display:flex;align-items:center;gap:.4rem;overflow-wrap:anywhere}
 .swatch {width:.9rem;height:.9rem;border-radius:50%;flex:none;background:var(--group-color)}
-.bubble-map {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.6rem}
-.bubble-map button {width:100%;height:100%;min-height:9.25rem;background:#fff;color:#172b26;border:1px solid #afbbb0;display:grid;align-content:center;justify-items:center;gap:.4rem;overflow-wrap:anywhere}
-.bubble-map button[aria-pressed="true"] {background:#e2ece2;border:2px solid #1d6854}
-.bubble {width:var(--diameter);height:var(--diameter);border-radius:50%;background:var(--group-color)}
-.bubble.zero {background:transparent;border:2px dashed var(--group-color)}
 .map-panel {background:#e2ece2;border-radius:.6rem;padding:1rem;margin-top:1rem;overflow-wrap:anywhere}
 #base-form, #dataset-form {display:grid;gap:.5rem}
 #base-form button {justify-self:start}
@@ -55,31 +48,8 @@
   font-size: .875rem;
 }
 .map-source + p {margin: .7rem 0; color: var(--muted)}
-.map-legend {margin: .7rem 0 1rem; font-size: .9rem}
 .map-layout {display: grid; gap: 1rem; align-items: start}
-.map-layout:has(.map-panel:not([hidden])) {grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)}
-.bubble-map {
-  margin: 0;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
-  padding: clamp(.55rem, 2vw, 1rem);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--paper);
-}
-.bubble-map:empty {display: none}
-.bubble-map button {
-  grid-template-rows: 5.4rem auto auto;
-  align-items: center;
-  min-height: 9.4rem;
-  padding: .55rem;
-  background: transparent;
-  border-color: transparent;
-  border-radius: .7rem;
-  line-height: 1.25;
-}
-.bubble-map button small {color: var(--muted)}
-.bubble-map button:hover {background: #edf1e8; border-color: var(--line)}
-.bubble-map button[aria-pressed="true"] {border: 1px solid #38715c; box-shadow: inset 0 0 0 1px #38715c}
+.map-layout {grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)}
 .map-panel {margin: 0; border: 1px solid #acc4b3; border-radius: 1rem; padding: 1.1rem}
 .map-panel h3 {margin: .1rem 0 .35rem; font-size: 1.35rem; line-height: 1.2}
 #dataset-meta {margin: 0 0 1rem; color: var(--muted)}
@@ -93,9 +63,42 @@
 .tools-content p:first-child {margin: .15rem 0 1rem}
 #base-form {max-width: 36rem}
 @media (max-width: 50rem) {
-  .map-layout:has(.map-panel:not([hidden])) {grid-template-columns: minmax(0, 1fr)}
+  .map-layout {grid-template-columns: minmax(0, 1fr)}
 }
 @media (max-width: 29rem) {
-  .bubble-map {grid-template-columns: repeat(2, minmax(0, 1fr))}
   .page-header {font-size: .9rem}
+}
+
+.map-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  padding: clamp(.85rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+}
+.episode-total {margin: 0 0 1rem; display: grid; line-height: 1.2}
+.episode-total strong {font-size: clamp(2rem, 6vw, 4rem); letter-spacing: -.055em; overflow-wrap: anywhere}
+.episode-total span {color: var(--muted); margin-top: .4rem}
+.dataset-list {list-style: none; padding: 0; margin: 0}
+.dataset-list button {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: .65rem; width: 100%; text-align: left; margin: .2rem 0;
+  background: transparent; color: var(--ink); border-radius: .5rem; overflow-wrap: anywhere;
+}
+.dataset-list button:hover {background: #edf1e8}
+.dataset-list button[aria-pressed="true"] {background: #e2ece2; box-shadow: inset 0 0 0 1px #789a87}
+.dataset-list small {color: var(--muted); text-align: right}
+#dataset-chart {display: block; width: 100%; max-width: 36rem; margin: auto}
+.chart-track {fill: none; stroke-width: 54}
+.chart-track {stroke: #e6e8dc}
+.chart-slice {cursor: pointer}
+.chart-slice:hover, .chart-slice[aria-pressed="true"] {filter: brightness(.87)}
+.chart-slice:focus-visible {outline: none; filter: brightness(.65)}
+.chart-caption, .slice-label, .slice-guide {pointer-events: none}
+.chart-caption, .slice-label {fill: var(--ink); font-size: 13px; font-weight: 650}
+.slice-guide {stroke: #82998a}
+.map-panel {margin-top: .9rem}
+@media (max-width: 50rem) {
+  .map-layout {grid-template-columns: minmax(0, 1fr)}
 }

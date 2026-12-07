@@ -4,7 +4,8 @@ const byId = id => document.getElementById(id);
 const storageKey = "yunfei-toolbox-dataset-map-v1";
 const colors = ["#267054", "#395e92", "#a45520", "#76518f", "#a13c5c", "#377272"];
 const demo = {
-  base: "/example/datasets",
+  base: "",
+  configured: false,
   datasets: [
     { id: "demo-sort", label: "Example Sort", group: "Handling", episodes: 240 },
     { id: "demo-stack", label: "Example Stack", group: "Handling", episodes: 115 },
@@ -20,7 +21,7 @@ function validId(id) {
 }
 
 function cleanMap(input) {
-  if (typeof input?.base !== "string" || !input.base.startsWith("/") ||
+  if (typeof input?.base !== "string" || (input.base !== "" && !input.base.startsWith("/")) ||
       input.base.length > 1000 || /[\x00-\x1f\x7f]/.test(input.base) ||
       !Array.isArray(input.datasets)) throw new Error("Enter an absolute base directory starting with /.");
   const ids = new Set();
@@ -34,7 +35,9 @@ function cleanMap(input) {
     ids.add(record.id);
     return { id: record.id, label: record.label.trim(), group: record.group.trim(), episodes: record.episodes };
   });
-  return { base: input.base.replace(/\/+$/, "") || "/", datasets };
+  const configured = input.configured ?? Boolean(input.base && input.base !== "/example/datasets");
+  if (typeof configured !== "boolean" || (configured && !input.base)) throw new Error("Enter a base directory.");
+  return { base: input.base && (input.base.replace(/\/+$/, "") || "/"), configured, datasets };
 }
 
 let state = demo;
@@ -86,73 +89,127 @@ function selectDataset(id) {
   const record = current();
   byId("copy-status").textContent = "";
   byId("dataset-detail").hidden = !record;
-  for (const button of byId("bubble-map").querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.id === selected));
+  for (const control of document.querySelectorAll("[data-dataset]")) {
+    control.setAttribute("aria-pressed", String(control.dataset.dataset === selected));
   }
   if (!record) return;
   byId("dataset-label").textContent = record.label;
   byId("dataset-meta").textContent =
     record.id + " · " + record.group + " · " + record.episodes.toLocaleString() + " episodes";
-  byId("dataset-path").value = state.base.replace(/\/+$/, "") + "/" + record.id + "/";
+  byId("dataset-path").value = state.configured ?
+    state.base.replace(/\/+$/, "") + "/" + record.id + "/" : "/yunfei/example/path";
+}
+
+async function copyDataset(id) {
+  selectDataset(id);
+  const field = byId("dataset-path");
+  try {
+    await navigator.clipboard.writeText(field.value);
+    if (selected === id) byId("copy-status").textContent = "Directory path copied.";
+  } catch {
+    if (selected !== id) return;
+    field.focus();
+    field.select();
+    byId("copy-status").textContent = "Copy unavailable. The path is selected for manual copying.";
+  }
+}
+
+function svg(tag, attributes) {
+  const result = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attributes)) result.setAttribute(name, value);
+  return result;
 }
 
 function render() {
   byId("map-label").textContent =
-    (local ? "Browser-local dataset map" : "Synthetic example dataset map") +
+    (local ? "Browser-local datasets" : "Synthetic example datasets") +
     (state.datasets.length ? "" : " · Add a dataset to get started.");
   byId("base-path").value = state.base;
-  const map = byId("bubble-map");
-  const legend = byId("map-legend");
-  map.replaceChildren();
-  legend.replaceChildren();
-  const groups = [...new Set(state.datasets.map(record => record.group))];
-  const palette = new Map(groups.map((group, i) => [group, colors[i % colors.length]]));
-  for (const group of groups) {
-    const item = node("li", "");
-    const swatch = node("span", "", "swatch");
-    swatch.style.setProperty("--group-color", palette.get(group));
-    swatch.setAttribute("aria-hidden", "true");
-    item.append(swatch, node("span", group));
-    legend.append(item);
-  }
-  const max = state.datasets.reduce((value, record) => Math.max(value, record.episodes), 1);
-  for (const record of state.datasets) {
+  const list = byId("dataset-list");
+  const chart = byId("dataset-chart");
+  list.replaceChildren();
+  chart.replaceChildren();
+  const total = state.datasets.reduce((sum, record) => sum + record.episodes, 0);
+  byId("episode-total").textContent = total.toLocaleString();
+  chart.append(svg("circle", { cx: 210, cy: 180, r: 108, class: "chart-track" }));
+  const center = svg("text", { x: 210, y: 185, class: "chart-caption", "text-anchor": "middle" });
+  center.textContent = total ? "Episode share" : "No episodes";
+  chart.append(center);
+  const percent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
+  let start = 0;
+  state.datasets.forEach((record, index) => {
+    const color = colors[index % colors.length];
+    const share = total ? record.episodes / total : 0;
     const item = node("li", "");
     const button = node("button", "");
     button.type = "button";
-    button.dataset.id = record.id;
+    button.dataset.dataset = record.id;
     button.setAttribute("aria-controls", "dataset-detail");
-    const circle = node("span", "", record.episodes ? "bubble" : "bubble zero");
-    circle.style.setProperty("--group-color", palette.get(record.group));
-    circle.style.setProperty("--diameter", (record.episodes ? 86 * Math.sqrt(record.episodes / max) : 8) + "px");
-    circle.setAttribute("aria-hidden", "true");
-    button.append(circle, node("strong", record.label), node("small", record.group + " · " + record.episodes.toLocaleString() + " episodes"));
-    button.addEventListener("click", () => selectDataset(record.id));
+    const swatch = node("span", "", "swatch");
+    swatch.style.setProperty("--group-color", color);
+    swatch.setAttribute("aria-hidden", "true");
+    button.append(swatch, node("strong", record.label),
+      node("small", record.episodes.toLocaleString() + " · " + percent.format(share)));
+    button.addEventListener("click", () => copyDataset(record.id));
     item.append(button);
-    map.append(item);
-  }
+    list.append(item);
+    if (!share) return;
+    const degrees = share * 360;
+    const gap = share === 1 ? 0 : Math.min(1.5, degrees * .2);
+    const slice = svg(share === 1 ? "circle" : "path", {
+      class: "chart-slice", role: "button", tabindex: 0, "aria-controls": "dataset-detail",
+      "aria-label": record.label + ", " + percent.format(share),
+      "data-dataset": record.id
+    });
+    if (share === 1) {
+      slice.setAttribute("cx", "210");
+      slice.setAttribute("cy", "180");
+      slice.setAttribute("r", "108");
+      slice.setAttribute("stroke", color);
+      slice.setAttribute("stroke-width", "54");
+      slice.setAttribute("fill", "none");
+    } else {
+      const from = (start - 90 + gap / 2) * Math.PI / 180;
+      const to = (start - 90 + degrees - gap / 2) * Math.PI / 180;
+      const point = (radius, angle) =>
+        (210 + radius * Math.cos(angle)) + " " + (180 + radius * Math.sin(angle));
+      const large = degrees - gap > 180 ? 1 : 0;
+      slice.setAttribute("fill", color);
+      slice.setAttribute("d", [
+        "M", point(135, from), "A 135 135 0", large, "1", point(135, to),
+        "L", point(81, to), "A 81 81 0", large, "0", point(81, from), "Z"
+      ].join(" "));
+    }
+    slice.addEventListener("click", () => copyDataset(record.id));
+    slice.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) copyDataset(record.id);
+    });
+    chart.append(slice);
+    if (share >= .11) {
+      const angle = (start - 90 + degrees / 2) * Math.PI / 180;
+      const x = radius => 210 + Math.cos(angle) * radius;
+      const y = radius => 180 + Math.sin(angle) * radius;
+      const label = svg("text", { x: x(158), y: y(158), class: "slice-label", "text-anchor": "middle" });
+      label.textContent = percent.format(share);
+      chart.append(svg("line", { x1: x(137), y1: y(137), x2: x(147), y2: y(147), class: "slice-guide" }), label);
+    }
+    start += degrees;
+  });
   selectDataset(selected);
 }
 
 byId("base-form").addEventListener("submit", event => {
   event.preventDefault();
   try {
-    save({ ...state, base: byId("base-path").value.trim() }, selected);
+    save({ ...state, base: byId("base-path").value.trim(), configured: true }, selected);
   } catch (error) {
     status(error.message);
   }
 });
 
-byId("copy-path").addEventListener("click", async () => {
-  const field = byId("dataset-path");
-  try {
-    await navigator.clipboard.writeText(field.value);
-    byId("copy-status").textContent = "Directory path copied.";
-  } catch {
-    field.select();
-    byId("copy-status").textContent = "Directory path selected. Copy it with your keyboard.";
-  }
-});
+byId("copy-path").addEventListener("click", () => copyDataset(selected));
 
 const editor = byId("dataset-editor");
 function openEditor(record) {

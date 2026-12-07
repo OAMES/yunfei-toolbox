@@ -22,10 +22,14 @@
 <section class="dataset-section" aria-labelledby="map-heading">
   <h2 id="map-heading">Dataset map</h2>
   <p id="map-label" class="map-source"></p>
-  <p>Circle area represents episode count. Color and labels identify groups. Select a dataset to see its directory.</p>
-  <ul class="map-legend" id="map-legend" aria-label="Groups"></ul>
+  <p>Each slice shows a share of total episodes. Select a slice or dataset name to copy its directory path.</p>
   <div class="map-layout">
-  <ul class="bubble-map" id="bubble-map" aria-label="Datasets"></ul>
+  <div>
+    <p class="episode-total"><strong id="episode-total">0</strong><span>Total episodes</span></p>
+    <ul class="dataset-list" id="dataset-list" aria-label="Datasets"></ul>
+  </div>
+  <svg id="dataset-chart" viewBox="0 0 420 360" role="group" aria-label="Episode share by dataset"></svg>
+  </div>
   <div id="dataset-detail" class="map-panel" hidden>
     <h3 id="dataset-label"></h3>
     <p id="dataset-meta"></p>
@@ -33,7 +37,6 @@
     <input id="dataset-path" readonly>
     <nav aria-label="Selected dataset actions"><button type="button" id="copy-path">Copy path</button><button type="button" id="edit-dataset">Edit dataset</button></nav>
     <p id="copy-status" role="status"></p>
-  </div>
   </div>
 </section>
 <details class="dataset-tools">
