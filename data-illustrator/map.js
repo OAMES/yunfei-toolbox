@@ -1,7 +1,8 @@
 "use strict";
 
 const get = id => document.getElementById(id);
-const colors = ["#267054", "#395e92", "#a45520", "#76518f", "#a13c5c", "#377272", "#515a25", "#785542"];
+// Chart colors follow JSON group order so new groups use the next palette entries.
+const chartPalette = ["#7c1823", "#f9f4dc", "#ffd4d2", "#ffa8a7", "#eb7f7f", "#a06f48"];
 const number = new Intl.NumberFormat("en", { maximumFractionDigits: 3 });
 const percent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
 const rings = [
@@ -84,7 +85,7 @@ function renderRing(ring, groups, total) {
     const share = group[ring.key] / total;
     if (!share) return;
     const angle = share * 360;
-    const color = colors[index % colors.length];
+    const color = chartPalette[index % chartPalette.length];
     const shape = share === 1 ? svg("circle", { ...circle, fill: "none", stroke: color }) :
       svg("path", { d: sector(ring, start, angle), fill: color });
     const label = ring.label + " · " + group.name + " · " + number.format(group[ring.key]) +
@@ -138,7 +139,7 @@ function render(data) {
     const button = document.createElement("button");
     const swatch = document.createElement("span");
     swatch.className = "swatch";
-    swatch.style.backgroundColor = colors[index % colors.length];
+    swatch.style.backgroundColor = chartPalette[index % chartPalette.length];
     swatch.setAttribute("aria-hidden", "true");
     button.type = "button";
     button.setAttribute("aria-label", group.name + " · Copy directory path");
