@@ -9,6 +9,8 @@ const rings = [
   { key: "humanHours", label: "Human", outer: 103, inner: 63, totalId: "human-total" }
 ];
 let copyRequest = 0;
+let hoveredSlice;
+let focusedSlice;
 
 function svg(tag, attributes) {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -21,19 +23,25 @@ function validPath(path) {
     path === path.trim() && !/[\x00-\x1f\x7f]/.test(path);
 }
 
-function select(index) {
-  for (const control of document.querySelectorAll("[data-group]")) {
-    control.setAttribute("aria-pressed", String(control.dataset.group === String(index)));
+function updateHighlight() {
+  const active = hoveredSlice ?? focusedSlice;
+  get("chart").classList.toggle("has-highlight", Boolean(active));
+  for (const shape of get("rings").querySelectorAll(".slice")) {
+    shape.classList.toggle("is-highlighted", shape === active?.shape);
   }
+  get("slice-tooltip").hidden = !active;
+  if (!active) return;
+  get("slice-ring").textContent = active.ring;
+  get("slice-group").textContent = active.group;
+  get("slice-hours").textContent = active.hours;
 }
 
-async function copyPath(group, index) {
+async function copyPath(group) {
   const request = ++copyRequest;
   const status = get("copy-status");
   const manual = get("manual-path");
   status.textContent = "";
   manual.hidden = true;
-  select(index);
   if (!validPath(group.path)) {
     status.textContent = "No valid directory path is configured for " + group.name + ".";
     return;
@@ -81,20 +89,35 @@ function renderRing(ring, groups, total) {
       svg("path", { d: sector(ring, start, angle), fill: color });
     const label = ring.label + " · " + group.name + " · " + number.format(group[ring.key]) +
       " hours · " + percent.format(share) + " · Copy directory path";
-    const title = svg("title", {});
-    title.textContent = label;
-    shape.append(title);
     shape.setAttribute("class", "slice");
     shape.setAttribute("role", "button");
     shape.setAttribute("tabindex", "0");
     shape.setAttribute("aria-label", label);
-    shape.setAttribute("aria-pressed", "false");
-    shape.dataset.group = index;
-    shape.addEventListener("click", () => copyPath(group, index));
+    const detail = { shape, ring: ring.label, group: group.name,
+      hours: number.format(group[ring.key]) + " h" };
+    shape.addEventListener("pointerenter", event => {
+      if (event.pointerType === "touch") return;
+      hoveredSlice = detail;
+      updateHighlight();
+    });
+    shape.addEventListener("pointerleave", () => {
+      if (hoveredSlice === detail) hoveredSlice = undefined;
+      updateHighlight();
+    });
+    shape.addEventListener("focus", () => {
+      if (!shape.matches(":focus-visible")) return;
+      focusedSlice = detail;
+      updateHighlight();
+    });
+    shape.addEventListener("blur", () => {
+      if (focusedSlice === detail) focusedSlice = undefined;
+      updateHighlight();
+    });
+    shape.addEventListener("click", () => copyPath(group));
     shape.addEventListener("keydown", event => {
       if (event.key !== "Enter" && event.key !== " ") return;
       event.preventDefault();
-      if (!event.repeat) copyPath(group, index);
+      if (!event.repeat) copyPath(group);
     });
     get("rings").append(shape);
     start += angle;
@@ -118,11 +141,9 @@ function render(data) {
     swatch.style.backgroundColor = colors[index % colors.length];
     swatch.setAttribute("aria-hidden", "true");
     button.type = "button";
-    button.dataset.group = index;
-    button.setAttribute("aria-pressed", "false");
     button.setAttribute("aria-label", group.name + " · Copy directory path");
     button.append(swatch, document.createTextNode(group.name));
-    button.addEventListener("click", () => copyPath(group, index));
+    button.addEventListener("click", () => copyPath(group));
     item.append(button);
     get("groups").append(item);
   });

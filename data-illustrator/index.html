@@ -14,7 +14,7 @@
     <div class="chart-description">
       <h1 id="title">Data Illustrator</h1>
       <p id="data-label" role="status">Loading demonstration hours…</p>
-      <p>Each ring shows its own share of hours. Select a slice or group to copy its directory path.</p>
+      <p class="copy-hint">Select a slice to copy its path.</p>
       <dl class="ring-totals">
         <div><dt>Outer · Robot</dt><dd id="robot-total">—</dd></div>
         <div><dt>Inner · Human</dt><dd id="human-total">—</dd></div>
@@ -23,10 +23,16 @@
       <p id="copy-status" role="status"></p>
       <input id="manual-path" aria-label="Directory path for manual copying" readonly hidden>
     </div>
-    <svg id="chart" viewBox="0 0 340 340" role="group" aria-label="Demonstration hours. Robot on the outer ring, human on the inner ring.">
-      <g id="rings"></g>
-      <text x="170" y="170" dy=".35em" text-anchor="middle" class="chart-unit">Hours</text>
-    </svg>
+    <figure class="chart-figure">
+      <svg id="chart" viewBox="0 0 340 340" role="group" aria-label="Robot hours outer ring. Human hours inner ring.">
+        <g id="rings"></g>
+      </svg>
+      <div id="slice-tooltip" class="slice-tooltip" aria-hidden="true" hidden>
+        <span id="slice-ring"></span>
+        <strong id="slice-group"></strong>
+        <span id="slice-hours"></span>
+      </div>
+    </figure>
   </section>
 </main></body>
 </html>

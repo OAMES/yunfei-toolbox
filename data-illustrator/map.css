@@ -1,56 +1,91 @@
 .illustrator {
-  --ink: #172f2a;
-  --muted: #445b51;
-  max-width: 72rem;
-  padding-top: 1.2rem;
+  --ink: #302e27;
+  --muted: #625e52;
+  --line: #ded9ca;
+  max-width: 75rem;
+  padding-top: 1.35rem;
   color: var(--ink);
 }
-.illustrator header {margin-bottom: 1.35rem}
+.illustrator header {margin-bottom: 1.4rem}
 .chart-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
   align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
-  padding: clamp(1rem, 4vw, 3rem);
-  border: 1px solid #d9d7c8;
-  border-radius: 1.2rem;
-  background: #fcfaf3;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  padding: clamp(1.2rem, 5vw, 4rem);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  background: #f2eee3;
 }
+.chart-description {min-width: 0}
 .illustrator h1 {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: clamp(2.1rem, 5vw, 4rem);
-  font-weight: 670;
-  letter-spacing: -.05em;
+  font: 650 clamp(1.9rem, 4vw, 3.15rem)/1.05 system-ui, sans-serif;
+  letter-spacing: -.055em;
 }
-.chart-description p {color: var(--muted)}
-.ring-totals {display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block: 1.4rem}
-.ring-totals dt {color: var(--muted); font-size: .88rem}
-.ring-totals dd {margin: 0; font-size: 1.5rem; font-weight: 650}
-#groups {margin: 0; padding: 0; list-style: none}
-#groups button {
+#data-label, .copy-hint {color: var(--muted); font-size: .9rem}
+.copy-hint {margin: .75rem 0}
+.ring-totals {
   display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 1.75rem;
+  margin: 1.5rem 0 1.2rem;
+}
+.ring-totals dt {color: var(--muted); font-size: .8rem}
+.ring-totals dd {
+  margin: .12rem 0 0;
+  font-size: clamp(1.45rem, 4vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
+#groups {display: flex; flex-wrap: wrap; gap: .2rem .35rem; list-style: none; padding: 0; margin: 0}
+#groups li {min-width: 0; max-width: 100%}
+#groups button {
+  display: inline-flex;
   align-items: center;
-  gap: .65rem;
-  width: 100%;
-  padding: .4rem .6rem;
-  border-radius: .45rem;
+  gap: .45rem;
+  padding: .32rem .5rem;
+  min-height: 2.25rem;
+  max-width: 100%;
+  border-radius: .4rem;
   color: var(--ink);
   background: transparent;
   text-align: left;
+  font-size: .86rem;
   overflow-wrap: anywhere;
 }
-#groups button:hover, #groups button[aria-pressed="true"] {background: #e8eee4}
-.swatch {width: .85rem; height: .85rem; border-radius: 50%; flex: none}
-#chart {display: block; width: 100%; max-width: 35rem; margin: auto}
-.ring-track {fill: none; stroke: #e7e5d9}
+#groups button:hover {background: #e7e1d3}
+.swatch {width: .6rem; height: .6rem; border-radius: 50%; flex: none}
+.chart-figure {position: relative; width: 100%; max-width: 37rem; margin: 0 auto}
+#chart {display: block; width: 100%; height: auto; overflow: visible}
+.ring-track {fill: none; stroke: #e5dfd0; pointer-events: none}
 .slice {cursor: pointer}
-.slice:hover, .slice[aria-pressed="true"] {filter: brightness(.86)}
-.slice:focus-visible {outline: none; filter: brightness(.68)}
-.chart-unit {fill: var(--muted); font: 650 15px system-ui, sans-serif; pointer-events: none}
-#copy-status {min-height: 1.55em; margin: .5rem 0 0}
+.has-highlight .slice:not(.is-highlighted) {opacity: .085}
+.slice:focus-visible {outline: 2px solid #513600; outline-offset: 2px}
+.slice-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 49%;
+  transform: translate(-50%, -50%);
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: #fffcf4;
+  text-align: center;
+  font-size: .8rem;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.slice-tooltip span, .slice-tooltip strong {display: block}
+#slice-ring {color: var(--muted)}
+#slice-hours {margin-top: .15rem; font-weight: 650}
+#copy-status {min-height: 1.5em; margin: .4rem 0 0; font-size: .875rem}
 #manual-path {width: 100%; padding: .4rem; font: inherit}
 @media (max-width: 47rem) {
-  .chart-card {grid-template-columns: minmax(0, 1fr)}
-  #chart {max-width: 27rem}
+  .chart-card {grid-template-columns: minmax(0, 1fr); gap: .8rem}
+  .chart-figure {max-width: 26rem}
 }
