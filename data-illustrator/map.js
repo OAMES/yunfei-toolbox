@@ -2,7 +2,7 @@
 
 const get = id => document.getElementById(id);
 // Chart colors follow JSON group order so new groups use the next palette entries.
-const chartPalette = ["#7c1823", "#f9f4dc", "#ffd4d2", "#ffa8a7", "#eb7f7f", "#a06f48"];
+const chartPalette = ["#d6c3b2", "#beab9a", "#a69383", "#9a8878", "#726152", "#4c3c2e"];
 const number = new Intl.NumberFormat("en", { maximumFractionDigits: 3 });
 const percent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
 const rings = [
