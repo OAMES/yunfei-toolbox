@@ -89,3 +89,8 @@
   .chart-card {grid-template-columns: minmax(0, 1fr); gap: .8rem}
   .chart-figure {max-width: 26rem}
 }
+
+.illustrator .site-header {margin-bottom: clamp(1rem, 4vw, 3rem)}
+.illustrator .chart-card {background: var(--paper); border-color: #d2cec1; border-radius: 1.2rem .4rem 1.2rem .4rem}
+.illustrator #groups button {font-weight: 500}
+.illustrator .slice:focus-visible {outline-color: var(--brand-ink)}

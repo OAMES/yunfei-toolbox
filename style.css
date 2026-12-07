@@ -1,7 +1,101 @@
-*{box-sizing:border-box}html{background:#f7f6ef;color:#172b26}body{max-width:58rem;margin:auto;padding:clamp(1rem,5vw,4rem);font:1rem/1.6 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(2.5rem,8vw,5rem);margin:2rem 0}h2{font-size:2rem;margin:.4rem 0}article,section{border-top:1px solid #899e91;padding:1.5rem 0}a{color:#165846;text-underline-offset:.2em}p{max-width:65ch}nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1rem 0}button{background:#184e40;color:white;padding:.65rem 1rem;border:none;border-radius:.3rem;font:inherit;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d3dacf;border-radius:.4rem;padding:clamp(1rem,3vw,2rem);font: .925rem/1.7 monospace}
-.hub-card {display:block;margin-top:3rem;padding:clamp(1.3rem,4vw,2.6rem);background:#e2ece2;border:1px solid #82998a;border-radius:.65rem;text-decoration:none}
-.hub-card h2 {display:flex;justify-content:space-between;align-items:center}
-.hub-card p {margin-bottom:0;color:#253f35}
-.hub-card:hover h2 {text-decoration:underline}
-.prompt {font-size:1rem;line-height:1.6;border-left:4px solid #47705b}
-:focus-visible {outline:3px solid #875500;outline-offset:4px}
+:root {
+  color-scheme: light;
+  --brand: #8B6E4F;
+  --canvas: #f3efe7;
+  --paper: #fffaf2;
+  --ink: #30271e;
+  --muted: #5d5042;
+  --edge: #cec1b1;
+  --brand-ink: #5d422a;
+  --yellow: #e6dcc3;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+* {box-sizing: border-box}
+body {max-width: 83rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 4rem) 4rem}
+main {min-width: 0}
+h1, h2 {line-height: 1.03; letter-spacing: -.055em}
+h1 {font-size: clamp(2.6rem, 7.5vw, 6.6rem); margin: 0; font-weight: 740}
+h2 {font-size: clamp(1.55rem, 3vw, 2.35rem); margin: 0; font-weight: 690}
+p {max-width: 64ch; color: var(--muted)}
+a {color: var(--brand-ink); text-underline-offset: .2em}
+a:hover {text-decoration-thickness: .14em}
+:focus-visible {outline: 3px solid #523516; outline-offset: 4px}
+[hidden] {display: none !important}
+.skip-link {position: absolute; z-index: 3; padding: .5rem .75rem; background: var(--paper); transform: translateY(-160%)}
+.skip-link:focus {transform: translateY(.5rem)}
+.site-header {
+  min-height: 4.65rem; display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; column-gap: 1.25rem; row-gap: .25rem; padding: .65rem 0;
+  border-bottom: 1px solid var(--edge);
+}
+.site-header a {text-decoration: none}
+.site-header nav {display: flex; flex-wrap: wrap; gap: .35rem clamp(.8rem, 3vw, 2rem)}
+.site-header nav a {padding: .28rem 0; color: var(--muted); font-size: .91rem}
+.site-header nav a:hover, .site-header [aria-current] {color: var(--brand-ink); text-decoration: underline}
+.site-brand {display: inline-flex; gap: .65rem; align-items: center; color: var(--ink); font-weight: 740}
+.brand-mark {
+  display: inline-block; width: 1.3rem; aspect-ratio: 1; border: .26rem solid var(--brand);
+  border-radius: 32% 55% 32% 55%; transform: rotate(-14deg);
+}
+.home-intro, .page-intro {padding: clamp(2.25rem, 7vw, 6rem) 0 clamp(1.8rem, 4vw, 3.25rem)}
+.home-intro {display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); align-items: end; gap: 1rem}
+.home-intro h1 {font-size: clamp(4rem, 11vw, 10rem); line-height: .83; letter-spacing: -.08em}
+.home-intro p, .page-intro p {font-size: clamp(1rem, 2vw, 1.3rem)}
+.home-intro p {max-width: 25ch; margin: 0 0 .15rem}
+.page-intro p {margin-bottom: 0}
+.tool-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.5rem)}
+.tool-link {
+  position: relative; min-width: 0; display: grid; overflow: hidden;
+  grid-template-rows: clamp(8rem, 19vw, 13rem) 1fr;
+  color: var(--ink); text-decoration: none; border-radius: 1.2rem .4rem 1.2rem .4rem;
+}
+.tool-skills {background: #e4d4c2}
+.tool-data {background: var(--yellow)}
+.tool-caption {padding: clamp(.9rem, 3vw, 1.6rem)}
+.tool-caption p {margin: .55rem 2rem 0 0}
+.tool-arrow {position: absolute; right: 1.1rem; bottom: 1rem; font-size: 1.55rem}
+.tool-link:hover h2 {text-decoration: underline}
+.tool-art {position: relative; overflow: hidden; display: grid; place-items: center}
+.paper-art i {
+  position: absolute; width: 34%; height: 64%; border: 2px solid var(--brand);
+  border-radius: .5rem; background: #f2e8d8;
+}
+.paper-art i:nth-child(1) {transform: translate(-20%, 3%) rotate(-18deg)}
+.paper-art i:nth-child(2) {transform: translate(13%, -4%) rotate(12deg)}
+.paper-art i:nth-child(3) {
+  background: repeating-linear-gradient(transparent 0 16%, var(--brand) 16% 18%, transparent 18% 22%) center 52% / 55% 44% no-repeat #fff9ed;
+  transform: rotate(-4deg);
+}
+.ring-art i {
+  display: grid; place-items: center; width: auto; height: 82%; aspect-ratio: 1;
+  border-radius: 50%; background: conic-gradient(var(--brand) 0 35%, var(--yellow) 35% 36%, #62513d 36% 65%, var(--yellow) 65% 66%, #ba9f76 66% 99%, var(--yellow) 99%);
+}
+.ring-art i::after {
+  content: ""; width: 70%; aspect-ratio: 1; border: .4rem solid var(--yellow); border-radius: 50%;
+  background: radial-gradient(circle, var(--yellow) 0 51%, transparent 52%),conic-gradient(var(--brand) 0 55%, #ba9f76 55% 78%, #62513d 78%);
+}
+.skill-list {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem}
+.skill-entry, .skill-source {min-width: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--edge); border-radius: 1.2rem .4rem 1.2rem .4rem}
+.skill-entry {border-top: .3rem solid var(--brand)}
+.skill-entry p {margin: .75rem 0 1.3rem}
+.skill-entry nav, .skill-source nav {display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin: 1rem 0}
+button {background: var(--brand-ink); color: white; border: 0; border-radius: .45rem; padding: .6rem .85rem; font: inherit; font-weight: 650; cursor: pointer}
+button:hover {background: #493019}
+pre {white-space: pre-wrap; overflow-wrap: anywhere; background: #efe6d8; padding: clamp(.85rem, 3vw, 1.65rem); border-radius: .5rem; font: .92rem/1.65 ui-monospace, monospace}
+.prompt {margin: 0; font-size: .83rem}
+code {font: inherit}
+.skill-detail main {max-width: 63rem}
+.back-link {display: inline-block; margin-top: 1.3rem}
+.skill-detail .page-intro {padding-top: clamp(1.65rem, 5vw, 3.5rem)}
+.skill-source pre {margin-bottom: 0}
+.skill-source [role="status"], .skill-entry [role="status"] {font-size: .86rem; color: var(--muted)}
+@media (max-width: 42rem) {
+  .home-intro, .tool-grid, .skill-list {grid-template-columns: 1fr}
+  .home-intro {gap: 1.15rem}
+  .wide-break {display: none}
+  .home-intro h1 {font-size: clamp(3.15rem, 13vw, 5.5rem)}
+  .tool-link {grid-template-rows: 8rem auto}
+  .site-header nav {column-gap: .9rem}
+}
