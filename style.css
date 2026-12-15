@@ -1,29 +1,37 @@
+@font-face {
+  font-family: Manrope;
+  src: url("assets/fonts/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
-  --brand: #8B6E4F;
-  --canvas: #e4ddca;
-  --paper: #eee7d6;
-  --ink: #39332a;
-  --muted: #5a5042;
-  --edge: #a79a83;
-  --brand-ink: #5d422a;
-  --shadow: #baa98f;
+  --brand: #696553;
+  --canvas: #d1cdb7;
+  --paper: #e5e1cf;
+  --ink: #3f3d36;
+  --muted: #514e43;
+  --edge: #97917e;
+  --brand-ink: #454138;
+  --shadow: #b4af9a;
   background: var(--canvas);
-  background-image: radial-gradient(#76644718 0.65px, transparent 0.9px);
+  background-image: linear-gradient(90deg, #ccc8b1 1px, transparent 1px),
+                    linear-gradient(#ccc8b1 1px, transparent 1px);
   background-size: 5px 5px;
   color: var(--ink);
-  font: 1rem/1.55 "Aptos", "Trebuchet MS", system-ui, sans-serif;
+  font: 1rem/1.55 Manrope, Helvetica, Arial, sans-serif;
 }
 * {box-sizing: border-box}
 body {max-width: 83rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 4rem) 4rem}
 main {min-width: 0}
 h1, h2 {line-height: 1.03; letter-spacing: -.055em}
-h1 {font-size: clamp(2.45rem, 6.6vw, 5.6rem); margin: 0; font-weight: 550; letter-spacing: .045em; text-shadow: .055em .055em var(--shadow); text-wrap: balance}
+h1 {font-size: clamp(2.45rem, 6.6vw, 5.6rem); margin: 0; font-weight: 450; letter-spacing: .055em; text-shadow: .055em .055em var(--shadow); text-wrap: balance}
 h2 {font-size: clamp(1.55rem, 3vw, 2.35rem); margin: 0; font-weight: 690}
 p {max-width: 64ch; color: var(--muted)}
 a {color: var(--brand-ink); text-underline-offset: .2em}
 a:hover {text-decoration-thickness: .14em}
-:focus-visible {outline: 3px solid #523516; outline-offset: 4px}
+:focus-visible {outline: 3px solid #454138; outline-offset: 4px}
 [hidden] {display: none !important}
 .skip-link {position: absolute; z-index: 3; padding: .5rem .75rem; background: var(--paper); transform: translateY(-160%)}
 .skip-link:focus {transform: translateY(.5rem)}
@@ -37,7 +45,7 @@ a:hover {text-decoration-thickness: .14em}
 .site-header nav a {
   padding: .38rem .74rem; min-height: 2.4rem; display: inline-flex; align-items: center;
   font-size: .89rem; font-weight: 560; color: var(--ink);
-  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat #cfc2aa;
+  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat #c2bda8;
   transition: background-size 170ms ease-out, color 125ms;
 }
 .site-header nav a:is(:hover, :focus-visible, [aria-current]) {background-size: 100% 100%; color: var(--paper)}
@@ -46,8 +54,8 @@ a:hover {text-decoration-thickness: .14em}
 .home #content {max-width: 72rem; margin-inline: auto}
 .home-intro {padding: clamp(3.2rem, 10vw, 8.2rem) 0 clamp(2.3rem, 6vw, 4.8rem); border-bottom: 1px solid var(--edge)}
 .archive-title {
-  display: flex; flex-wrap: wrap; gap: .07em .28em; line-height: 1.06; font-size: clamp(2.65rem, 7.75vw, 7rem);
-  letter-spacing: .075em; text-transform: uppercase;
+  display: flex; flex-wrap: wrap; gap: .07em .28em; line-height: 1.06; font-size: clamp(2.4rem, 7.25vw, 6.4rem);
+  font-weight: 420; letter-spacing: .089em; text-transform: uppercase;
 }
 .title-word {position: relative; white-space: nowrap}
 .title-word.is-revealing {color: transparent; text-shadow: none}
@@ -62,7 +70,7 @@ a:hover {text-decoration-thickness: .14em}
   display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1rem; align-items: center; gap: clamp(.6rem, 2.2vw, 1.3rem);
   padding: .95rem clamp(.7rem, 2.2vw, 1.25rem); border: 1px solid var(--edge);
   color: var(--ink); text-decoration: none;
-  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat #e9e0cd;
+  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat #dbd7c2;
   transition: background-size 210ms ease-out, color 125ms;
 }
 .tool-link:is(:hover, :focus-visible) {background-size: 100% 100%; color: var(--paper)}
@@ -85,8 +93,8 @@ a:hover {text-decoration-thickness: .14em}
 .skill-entry p {margin: .75rem 0 1.3rem}
 .skill-entry nav, .skill-source nav {display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin: 1rem 0}
 button {background: var(--brand-ink); color: white; border: 0; border-radius: 0; padding: .6rem .85rem; font: inherit; font-weight: 650; cursor: pointer}
-button:hover {background: #493019}
-pre {white-space: pre-wrap; overflow-wrap: anywhere; background: #e2d8c3; padding: clamp(.85rem, 3vw, 1.65rem); border-radius: 0; font: .92rem/1.65 ui-monospace, monospace}
+button:hover {background: #343128}
+pre {white-space: pre-wrap; overflow-wrap: anywhere; background: #d9d4bf; padding: clamp(.85rem, 3vw, 1.65rem); border-radius: 0; font: .92rem/1.65 ui-monospace, monospace}
 .prompt {margin: 0; font-size: .83rem}
 code {font: inherit}
 .skill-detail main {max-width: 63rem}
