@@ -15,6 +15,12 @@
   --edge: #97917e;
   --brand-ink: #454138;
   --shadow: #b4af9a;
+  --rail: #57544a;
+  --tab: #b9b49f;
+  --panel-dark: #514e44;
+  --panel-light: #dad4bb;
+  --inset: #cbc5ad;
+  --on-dark: #ebe5d1;
   background: var(--canvas);
   background-image: linear-gradient(90deg, #ccc8b1 1px, transparent 1px),
                     linear-gradient(#ccc8b1 1px, transparent 1px);
@@ -38,39 +44,44 @@ a:hover {text-decoration-thickness: .14em}
 .site-header {
   min-height: 4.65rem; display: flex; justify-content: space-between; align-items: center;
   flex-wrap: wrap; column-gap: 1.25rem; row-gap: .25rem; padding: .65rem 0;
-  border-bottom: 1px solid var(--edge);
+  border-bottom: 1px solid var(--rail); position: relative;
+}
+.site-header::after {
+  content: ""; position: absolute; top: 100%; inset-inline: 0; height: 4px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--rail) 0 10px, transparent 10px 5rem);
 }
 .site-header a {text-decoration: none}
 .site-header nav {display: flex; flex-wrap: wrap; gap: .4rem clamp(.35rem, 1.1vw, .85rem)}
 .site-header nav a {
   padding: .38rem .74rem; min-height: 2.4rem; display: inline-flex; align-items: center;
   font-size: .89rem; font-weight: 560; color: var(--ink);
-  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat #c2bda8;
+  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat var(--tab);
   transition: background-size 170ms ease-out, color 125ms;
 }
+.site-header nav a::before {content: ""; width: .7em; aspect-ratio: 1; background: currentColor; margin-right: .52em; flex: none}
 .site-header nav a:is(:hover, :focus-visible, [aria-current]) {background-size: 100% 100%; color: var(--paper)}
 .site-brand {display: inline-flex; gap: .8rem; align-items: center; color: var(--ink); font-weight: 650}
 .brand-mark {width: .72rem; aspect-ratio: 1; background: var(--brand); outline: 1px solid var(--brand); outline-offset: 3px; transform: rotate(45deg)}
-.home #content {max-width: 72rem; margin-inline: auto}
-.home-intro {padding: clamp(3.2rem, 10vw, 8.2rem) 0 clamp(2.3rem, 6vw, 4.8rem); border-bottom: 1px solid var(--edge)}
+.sr-only {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.home-intro, .page-intro {padding: clamp(2.25rem, 5.2vw, 4.5rem) 0 clamp(1.45rem, 3.8vw, 2.85rem)}
 .archive-title {
-  display: flex; flex-wrap: wrap; gap: .07em .28em; line-height: 1.06; font-size: clamp(2.4rem, 7.25vw, 6.4rem);
-  font-weight: 420; letter-spacing: .089em; text-transform: uppercase;
+  display: flex; flex-wrap: wrap; gap: .06em .28em; line-height: 1.1;
+  font-size: clamp(2rem, 4.15vw, 3.75rem); font-weight: 460;
+  letter-spacing: .092em; text-transform: uppercase;
 }
 .title-word {position: relative; white-space: nowrap}
 .title-word.is-revealing {color: transparent; text-shadow: none}
 .reveal-overlay {position: absolute; top: 0; left: 0; width: max-content; color: var(--ink); text-shadow: .055em .055em var(--shadow); pointer-events: none; transform-origin: left}
-.home-intro p {font-size: clamp(1.02rem, 2vw, 1.3rem); margin: .85rem 0 0}
-.page-intro {padding: clamp(2.25rem, 7vw, 6rem) 0 clamp(1.8rem, 4vw, 3.25rem)}
-.page-intro p {font-size: clamp(1rem, 2vw, 1.3rem); margin-bottom: 0}
-.archive-directory {display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; padding-top: clamp(1.35rem, 4vw, 2.7rem)}
-.directory-label {font-size: 1rem; font-weight: 650; letter-spacing: .085em; color: var(--muted); margin-bottom: 1rem}
+.home-intro p, .page-intro p {font-size: clamp(.95rem, 1.35vw, 1.12rem); margin: .6rem 0 0}
+.archive-directory {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(1.45rem, 7vw, 6.75rem); align-items: start}
+.archive-directory > section {border-inline-start: .55rem double var(--rail); padding-inline-start: clamp(.8rem, 3.4vw, 2.75rem)}
+.archive-footer {margin-top: clamp(1.65rem, 4vw, 3rem); border-inline-start: .55rem double var(--rail); padding: .85rem 1.25rem; background: var(--panel-light); font-size: .9rem}
 .tool-list {list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem}
 .tool-link {
   display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1rem; align-items: center; gap: clamp(.6rem, 2.2vw, 1.3rem);
-  padding: .95rem clamp(.7rem, 2.2vw, 1.25rem); border: 1px solid var(--edge);
+  padding: .95rem clamp(.7rem, 2.2vw, 1.25rem); border: 1px solid transparent;
   color: var(--ink); text-decoration: none;
-  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat #dbd7c2;
+  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat var(--tab);
   transition: background-size 210ms ease-out, color 125ms;
 }
 .tool-link:is(:hover, :focus-visible) {background-size: 100% 100%; color: var(--paper)}
@@ -79,8 +90,8 @@ a:hover {text-decoration-thickness: .14em}
 .tool-caption strong {font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 660; letter-spacing: .02em}
 .tool-caption > span {font-size: .92rem}
 .tool-arrow {justify-self: end; font-size: 1.6rem; line-height: 1}
-.archive-mark {margin: 0; color: var(--brand); pointer-events: none}
-.archive-mark svg {display: block; width: 100%; max-height: 18rem}
+.archive-mark {margin: 0; background: var(--panel-dark); color: var(--panel-light); pointer-events: none; display: grid; place-items: center; min-height: clamp(16rem, 28vw, 24rem); padding: 1.4rem}
+.archive-mark svg {display: block; width: min(100%, 20rem); height: auto; max-height: 17rem}
 .mark-grid {stroke: currentColor; opacity: .3; stroke-width: .8}
 .mark-corners {stroke: currentColor; stroke-width: 1.25}
 .mark-guide {stroke: currentColor; stroke-dasharray: 1.5 4}
@@ -88,13 +99,14 @@ a:hover {text-decoration-thickness: .14em}
 .mark-outer {stroke-width: 13}
 .mark-inner {stroke-width: 9; opacity: .55; stroke-dashoffset: -13}
 .skill-list {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem}
-.skill-entry, .skill-source {min-width: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--edge); border-radius: 0}
-.skill-entry {border-top: .3rem solid var(--brand)}
+.skill-entry, .skill-source {min-width: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--panel-light); border: 1px solid var(--edge); border-radius: 0}
+.skill-entry, .skill-source {border-inline-start: .55rem double var(--rail)}
+.skill-entry h2, .skill-source h2 {font-size: clamp(1.1rem, 2.1vw, 1.6rem); letter-spacing: .008em; font-weight: 600}
 .skill-entry p {margin: .75rem 0 1.3rem}
 .skill-entry nav, .skill-source nav {display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin: 1rem 0}
 button {background: var(--brand-ink); color: white; border: 0; border-radius: 0; padding: .6rem .85rem; font: inherit; font-weight: 650; cursor: pointer}
 button:hover {background: #343128}
-pre {white-space: pre-wrap; overflow-wrap: anywhere; background: #d9d4bf; padding: clamp(.85rem, 3vw, 1.65rem); border-radius: 0; font: .92rem/1.65 ui-monospace, monospace}
+pre {white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel-dark); color: var(--on-dark); padding: clamp(.85rem, 3vw, 1.65rem); border-radius: 0; font: .92rem/1.65 ui-monospace, monospace}
 .prompt {margin: 0; font-size: .83rem}
 code {font: inherit}
 .skill-detail main {max-width: 63rem}
@@ -107,6 +119,9 @@ code {font: inherit}
   .archive-directory {grid-template-columns: minmax(0, 1fr); gap: 0}
   .archive-mark {display: none}
   .site-header {justify-content: flex-start; column-gap: 1rem; row-gap: .55rem}
+  .site-header nav {width: 100%}
+  .site-header nav a {padding-inline: .43rem; font-size: .78rem}
+  .site-header nav a::before {width: .58em; margin-right: .38em}
 }
 @media (prefers-reduced-motion: reduce) {
   .tool-link, .site-header nav a {transition: none}
