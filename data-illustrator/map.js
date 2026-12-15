@@ -3,8 +3,8 @@
 const get = id => document.getElementById(id);
 // Chart colors follow JSON group order so new groups use the next palette entries.
 const chartPalette = [
-  "#e6dfc6", "#bab087", "#98a28a", // parchment, muted brass, sage
-  "#c9ac96", "#adbac0", "#c6bfac"  // reserve: clay, slate, linen
+  "#e4e8ec", "#a7bcd0", "#a39bb5", // silver, steel blue, slate violet
+  "#9aafb0", "#bbc3d5", "#a2adb8"  // reserve: storm teal, mist, graphite
 ];
 const number = new Intl.NumberFormat("en", { maximumFractionDigits: 3 });
 const percent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
