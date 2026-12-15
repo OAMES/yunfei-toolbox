@@ -3,31 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yunfei Toolbox: reusable agent skills and an interactive viewer for robotics demonstration datasets.">
   <title>Yunfei Toolbox</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=archive1">
+  <script src="reveal.js" defer></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#content">Skip to content</a>
-<header class="site-header"><a class="site-brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Yunfei Toolbox</a>
+<header class="site-header"><a class="site-brand" href="./" aria-current="page"><span class="brand-mark" aria-hidden="true"></span>Yunfei Toolbox</a>
   <nav aria-label="Main navigation"><a href="agent-skills/">Agent Skills</a><a href="data-illustrator/">Data Illustrator</a></nav>
 </header>
 <main id="content">
-<div class="home-intro">
-  <h1>Yunfei<br class="wide-break"> Toolbox</h1>
-  <p>Tools for research, design, and scientific communication.</p>
-</div>
-<div class="tool-grid" aria-label="Explore the toolbox">
-  <a class="tool-link tool-skills" href="agent-skills/">
-    <div class="tool-art paper-art" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="tool-caption"><h2>Agent Skills</h2><p>Install reusable research and design workflows in Codex.</p></div>
-    <span class="tool-arrow" aria-hidden="true">↗</span>
-  </a>
-  <a class="tool-link tool-data" href="data-illustrator/">
-    <div class="tool-art ring-art" aria-hidden="true"><i></i></div>
-    <div class="tool-caption"><h2>Data Illustrator</h2><p>Compare robot and human demonstration hours.</p></div>
-    <span class="tool-arrow" aria-hidden="true">↗</span>
-  </a>
-</div>
+  <div class="home-intro">
+    <h1 class="archive-title"><span class="title-word" data-reveal>Yunfei</span> <span class="title-word" data-reveal>Toolbox</span></h1>
+    <p>Tools for robotics research and scientific design.</p>
+  </div>
+  <div class="archive-directory">
+    <section aria-labelledby="directory-title">
+      <h2 class="directory-label" id="directory-title">Tool directory</h2>
+      <ul class="tool-list">
+        <li><a class="tool-link" href="agent-skills/">
+          <span class="tool-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 5h12l5 5v17H8zM20 5v6h5M12 15h9m-9 4h9m-9 4h6"/></svg></span>
+          <span class="tool-caption"><strong>Agent Skills</strong><span>Install research and design workflows in Codex.</span></span>
+          <span class="tool-arrow" aria-hidden="true">›</span>
+        </a></li>
+        <li><a class="tool-link" href="data-illustrator/">
+          <span class="tool-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><path d="M16 5v5m11 6h-5M16 22v5"/></svg></span>
+          <span class="tool-caption"><strong>Data Illustrator</strong><span>Explore robot and human demonstration hours.</span></span>
+          <span class="tool-arrow" aria-hidden="true">›</span>
+        </a></li>
+      </ul>
+    </section>
+    <figure class="archive-mark" aria-hidden="true">
+      <svg viewBox="0 0 280 235" fill="none">
+        <path class="mark-grid" d="M12 118h256M140 13v208M43 31h194v175H43zM43 63h194M43 173h194M78 31v175m124-175v175"/>
+        <path class="mark-corners" d="M43 46V31h15m164 0h15v15m0 145v15h-15m-164 0H43v-15"/>
+        <circle class="mark-guide" cx="140" cy="118" r="92"/>
+        <circle class="mark-ring mark-outer" cx="140" cy="118" r="69" transform="rotate(-90 140 118)" pathLength="100"/>
+        <circle class="mark-ring mark-inner" cx="140" cy="118" r="48" transform="rotate(-90 140 118)" pathLength="100"/>
+        <path class="mark-corners" d="M135 118h10m-5-5v10"/>
+      </svg>
+    </figure>
+  </div>
 </main>
 </body>
 </html>
